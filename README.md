@@ -179,11 +179,14 @@ After launch:
 
 ## 9. Optional extras
 
-- **Analytics**: paste the tracking snippet (Google Analytics 4, or a lighter
-  option such as Plausible) just before `</head>`. If it sets cookies, add a
-  privacy policy page and link it in the footer.
+- **Analytics**: the Google tag (Tag Manager `GTM-5RH8D85N`, which feeds Google
+  Analytics `G-LNRW747TQX`) is in the `<head>` of `index.html` and `404.html`.
+  Put the same block in any new page. Every WhatsApp tap on the homepage sends a
+  `whatsapp_click` event with `button_type`, `service` and `placement`; the code
+  is section 1b of `js/main.js`. Analytics sets cookies, so the site still needs
+  a privacy policy page linked in the footer.
 - **After editing CSS or JavaScript**: the host caches those files for a month.
-  Change the `?v=20260929` at the end of the `styles.css` and `main.js` links in
+  Change the `?v=` date at the end of the `styles.css` and `main.js` links in
   `index.html` (and the `styles.css` link in `404.html`) to today's date so
   returning visitors get the new version.
 - **Working hours**: they appear in the hero, contact panel, footer and the

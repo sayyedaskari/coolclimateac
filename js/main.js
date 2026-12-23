@@ -48,6 +48,27 @@
   }
   qsa('[data-bind="whatsapp-display"]').forEach(function (el) { if (cfg.display) el.textContent = cfg.display; });
 
+  /* ---- 1b. Tracking: tell Google Analytics about every WhatsApp tap ----- */
+  // Sends "whatsapp_click" with the button type, the service or AC type tapped,
+  // and where on the page the button sits. The Google tag is in <head>.
+  function placement(a) {
+    if (a.closest('.wa-float')) return 'floating button';
+    if (a.closest('header')) return 'header';
+    if (a.closest('footer')) return 'footer';
+    var section = a.closest('section[id]');
+    return section ? section.id : 'page';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
+    if (!a || typeof window.gtag !== 'function') return;
+    var parts = (a.getAttribute('data-wa') || 'chat').split(':');
+    window.gtag('event', 'whatsapp_click', {
+      button_type: parts[0] === 'chat' ? 'chat' : 'book',
+      service: parts[1] || 'not chosen',
+      placement: placement(a)
+    });
+  });
+
   /* ---- 2. Header: mobile menu and sticky shadow ------------------------ */
   var header = qs('.site-header');
   var toggle = qs('.nav-toggle');
